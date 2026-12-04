@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bizim Hikayemiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Caveat:wght@500;700&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --kagit: #f7eef0;
+      --murekkep: #3b1630;
+      --ip: #b3203f;
+      --ip-silik: #e3c6cc;
+      --altin: #c99a3b;
+      --kart: #fffdfb;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--kagit);
+      color: var(--murekkep);
+      font-family: "Nunito", system-ui, sans-serif;
+      line-height: 1.6;
+    }
+
+    /* ---- Başlık ---- */
+    .hero {
+      min-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem 1.5rem;
+    }
+    .hero h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 700;
+      font-size: clamp(2.6rem, 8vw, 5.5rem);
+      line-height: 1.05;
+      margin: 0 0 1rem;
+    }
+    .sayac {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: clamp(1.2rem, 3vw, 1.7rem);
+      margin: 0;
+      color: var(--ip);
+    }
+    .ipucu {
+      font-family: "Caveat", cursive;
+      font-size: 1.5rem;
+      margin-top: 3rem;
+      opacity: .7;
+    }
+
+    /* ---- Zaman çizelgesi ---- */
+    .zaman {
+      position: relative;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 6rem;
+    }
+
+    /* Kırmızı ip: kaydırdıkça dolar */
+    .ip {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 3px;
+      margin-left: -1.5px;
+      background: var(--ip-silik);
+      border-radius: 2px;
+    }
+    .ip-dolgu {
+      width: 100%;
+      height: 0;
+      background: var(--ip);
+      border-radius: 2px;
+    }
+
+    .liste { list-style: none; margin: 0; padding: 0; }
+
+    .ani {
+      position: relative;
+      width: 50%;
+      padding: 0 3rem 4.5rem;
+    }
+    .ani:nth-child(odd)  { margin-right: auto; text-align: right; }
+    .ani:nth-child(even) { margin-left: auto; text-align: left; }
+
+    /* İpteki iğne */
+    .ani::before {
+      content: "";
+      position: absolute;
+      top: 1.2rem;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--ip);
+      border: 4px solid var(--kagit);
+      box-shadow: 0 0 0 2px var(--ip);
+    }
+    .ani:nth-child(odd)::before  { right: -9px; }
+    .ani:nth-child(even)::before { left: -9px; }
+
+    .tarih {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: 1.2rem;
+      color: var(--altin);
+      margin: 0 0 .75rem;
+    }
+
+    /* Polaroid */
+    .polaroid {
+      display: inline-block;
+      background: var(--kart);
+      padding: .8rem .8rem 1rem;
+      box-shadow: 0 6px 18px rgba(59, 22, 48, .18);
+      width: min(100%, 320px);
+      text-align: center;
+    }
+    .ani:nth-child(odd)  .polaroid { transform: rotate(-2deg); }
+    .ani:nth-child(even) .polaroid { transform: rotate(2deg); }
+
+    .polaroid .foto {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      background: linear-gradient(135deg, #f1d3da, #e8bfd0);
+    }
+    .polaroid .bos {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      display: grid;
+      place-items: center;
+      font-size: 3rem;
+      background: linear-gradient(135deg, #f1d3da, #e8bfd0);
+    }
+    .polaroid figcaption {
+      font-family: "Caveat", cursive;
+      font-weight: 700;
+      font-size: 1.6rem;
+      margin-top: .6rem;
+      line-height: 1.15;
+    }
+
+    .metin { margin: 1.25rem 0 0; max-width: 34ch; }
+    .ani:nth-child(odd) .metin { margin-left: auto; }
+
+    /* ---- Son ---- */
+    .son {
+      text-align: center;
+      padding: 3rem 1.5rem 6rem;
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: clamp(1.5rem, 4vw, 2.4rem);
+      color: var(--ip);
+    }
+
+    /* ---- Mobil: ip solda, kartlar sağda ---- */
+    @media (max-width: 720px) {
+      .ip { left: 18px; }
+      .ani, .ani:nth-child(odd), .ani:nth-child(even) {
+        width: 100%;
+        margin: 0;
+        text-align: left;
+        padding: 0 0 3.5rem 3rem;
+      }
+      .ani:nth-child(odd)::before,
+      .ani:nth-child(even)::before { left: 9px; right: auto; }
+      .ani:nth-child(odd) .metin { margin-left: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    :focus-visible { outline: 3px solid var(--altin); outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <h1 id="baslik">Bizim hikayemiz</h1>
+    <p id="sayac" class="sayac"></p>
+    <p class="ipucu">Aşağı kaydır, ipi takip et.</p>
+  </header>
+
+  <main class="zaman">
+    <div class="ip" aria-hidden="true"><div class="ip-dolgu" id="ipDolgu"></div></div>
+    <ol id="liste" class="liste"></ol>
+  </main>
+
+  <footer class="son">
+    <p id="sonMesaj">Masal daha yeni başlıyor sebebimm.</p>
+  </footer>
+
+  <script>
+    // ====== BURAYI KENDİNE GÖRE DEĞİŞTİR ======
+    const BILGI = {
+      isim: "Güzelimmmmm",
+      baslangic: "2026-09-01"
+    };
+
+    const ANILAR = [
+      {
+        date: "2026-10-10",
+        title: "İlk kavuşmamızz",
+        text: "Büyük uğraşlar sonunda artık herşyi aştık ve birbirimizin olduk, iyi ki sen sevgilimm.",
+        photo: "photos/foto1.jpeg"
+      },
+      {
+        date: "2026-10-12",
+        title: "Aldığım ilk çiçekkkk",
+        text: "Hayatımda ilk defa birine çiçek aldım, çok utanmıştımm, ne kadar da yakışmış bebeğime.",
+        photo: "photos/foto2.jpeg"
+      },
+      {
+        date: "2026-11-05",
+        title: "İkinci kavuşma",
+        text: "Çok çok çok özlüyorum seni uzaktan, yine kavuştuk şu tiplere bakk.",
+        photo: "photos/foto3.jpeg"
+      },
+      {
+        date: "2026-11-14",
+        title: "O kadar güzel bir tatil olmasına rağmen, şu güzel kız ona rağmen ağladı",
+        text: "Vedalar acı olsada biz bunu bilerek yola çıktık, gözyaşlarına kıyamam senin bebeğimm.",
+        photo: "photos/foto4.jpeg"
+      },
+      {
+        date: "2026-12-04",
+        title: "3 ayı devirdik",
+        text: "Tartışsak da, aramız soğuk olsa da, iyi ki benim ve yanımdasın aşkım, nice aylara ve nie senelere seni çooook seviyorum.",
+        photo: "photos/foto5.jpeg"
+      }
+    ];
+    // ==========================================
+
+    const tarihFormati = new Intl.DateTimeFormat("tr-TR", {
+      day: "numeric", month: "long", year: "numeric"
+    });
+
+    function yukle() {
+      const anilar = [...ANILAR].sort((a, b) => a.date.localeCompare(b.date));
+
+      document.title = `${BILGI.isim} için`;
+      document.getElementById("baslik").textContent = `${BILGI.isim}, bizim masalımıza hoşgeldinn`;
+
+      const baslangic = new Date(BILGI.baslangic);
+      const gun = Math.floor((Date.now() - baslangic) / 86400000);
+      document.getElementById("sayac").textContent =
+        `${tarihFormati.format(baslangic)} tarihinden beri ${gun} gün geçti.`;
+
+      const liste = document.getElementById("liste");
+      anilar.forEach(ani => liste.appendChild(aniKarti(ani)));
+
+      ipiGuncelle();
+    }
+
+    function aniKarti(ani) {
+      const li = document.createElement("li");
+      li.className = "ani";
+
+      const tarih = document.createElement("p");
+      tarih.className = "tarih";
+      tarih.textContent = tarihFormati.format(new Date(ani.date));
+
+      const fig = document.createElement("figure");
+      fig.className = "polaroid";
+      fig.style.margin = "0";
+
+      const img = document.createElement("img");
+      img.className = "foto";
+      img.src = ani.photo;
+      img.alt = ani.title;
+      img.loading = "lazy";
+      // Fotoğraf yoksa yerine kalp göster
+      img.onerror = () => {
+        const bos = document.createElement("div");
+        bos.className = "bos";
+        bos.textContent = "❤";
+        img.replaceWith(bos);
+      };
+
+      const cap = document.createElement("figcaption");
+      cap.textContent = ani.title;
+      fig.append(img, cap);
+
+      const metin = document.createElement("p");
+      metin.className = "metin";
+      metin.textContent = ani.text;
+
+      li.append(tarih, fig, metin);
+      return li;
+    }
+
+    // Kaydırdıkça kırmızı ip dolar
+    function ipiGuncelle() {
+      const zaman = document.querySelector(".zaman");
+      const r = zaman.getBoundingClientRect();
+      const gorunen = window.innerHeight * 0.6 - r.top;
+      const oran = Math.max(0, Math.min(1, gorunen / r.height));
+      document.getElementById("ipDolgu").style.height = (oran * 100) + "%";
+    }
+    window.addEventListener("scroll", ipiGuncelle, { passive: true });
+    window.addEventListener("resize", ipiGuncelle);
+
+    try {
+      yukle();
+    } catch (err) {
+      console.error(err);
+      document.getElementById("sayac").textContent = "Bir şeyler ters gitti. Konsolu kontrol et.";
+    }
+  </script>
+</body>
+</html>
